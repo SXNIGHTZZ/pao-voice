@@ -1,0 +1,53 @@
+{
+  "name": "dsh-voice-live",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "DSH 语音对话的宿主侧：订阅生成流边写边念，并把「已经念过哪一段」写成共享标记",
+  "license": "MIT",
+  "author": "",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "tts",
+    "voice",
+    "speech",
+    "streaming"
+  ],
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "files": [
+    "index.js",
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "test-live.mjs"
+  ],
+  "scripts": {
+    "test": "node test-live.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SXNIGHTZZ/pao-voice.git",
+    "directory": "dsh-voice-live"
+  },
+  "dsh": {
+    "capabilities": [
+      "fs:read",
+      "fs:write"
+    ],
+    "labels": [
+      "voice"
+    ],
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

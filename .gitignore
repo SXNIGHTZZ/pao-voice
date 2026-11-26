@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+
+# 打包时从仓库根拷进来的嗓子副本（prepack 生成，源码只有 daemon/ 那一份）
+dsh-voice/daemon/
+
+# 跑起来才有的东西
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

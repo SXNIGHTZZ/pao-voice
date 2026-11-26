@@ -1,0 +1,22 @@
+# dsh-voice-live：语音对话的宿主侧，可以单独装，也可以跟 dsh-voice 搭配
+#
+# 两个包的分工：
+#   dsh-voice      管线（切句 + 喂嗓子）+ 口气提示
+#   dsh-voice-live 只做「边写边念」，外加把「已经念过哪一段」写成共享标记
+#
+# 一起装时**只能有一个负责念**：把 dsh-voice 的 speakBody 改成 false，让这里念。
+- insert:
+    - id: dsh-voice-live
+      name: dsh-voice-live
+      config:
+        port: 47831
+        # 一次最多念多少字 / 几句：说全，不是摘要；但仍然有上限，
+        # 防的是一整份长报告被整篇念出来。
+        maxChars: 300
+        maxSentences: 20
+        # false = 没有 [[say]] 标记就念正文（默认，单独装也能用）；
+        # true  = 只念 [[say]]...[[/say]] 里那段（正文给眼睛看、嘴上另说一版）。
+        requireMarker: false
+        # 「只念当前这条会话」：这个文件存在就按它过滤，不存在就不限会话。
+        # 前端壳写 {"sessionId": "..."} 进去即可。
+        # targetFile: ~/.dsh/dsh-voice/target.json

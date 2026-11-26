@@ -1,0 +1,12 @@
+# dsh-voice 自己这一层：把插件挂进 profile 的条目树。
+- id: dsh-voice
+  name: dsh-voice
+  config:
+    enabled: true
+    port: 47831
+    maxSentenceChars: 38
+    minChars: 3
+    speechPrompt: true
+    # 只装这一个包时保持 true；如果同时装了 dsh-voice-live 并想让它念，
+    # 把这里改成 false，否则同一句话会被念两遍。
+    speakBody: true

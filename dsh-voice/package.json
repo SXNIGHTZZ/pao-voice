@@ -1,0 +1,57 @@
+{
+  "name": "dsh-voice",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "description": "DSH 语音对话模式：边生成边念，第一句到齐就出声；同时把回复的口气拽回口语",
+  "license": "MIT",
+  "author": "",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "tts",
+    "voice",
+    "speech",
+    "streaming"
+  ],
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "test-splitter.mjs",
+    "test-live.mjs",
+    "test-latency.mjs",
+    "scripts/copy-daemon.mjs",
+    "daemon/"
+  ],
+  "scripts": {
+    "prepack": "node scripts/copy-daemon.mjs",
+    "test": "node test-splitter.mjs && node test-live.mjs",
+    "test:latency": "node test-latency.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SXNIGHTZZ/pao-voice.git"
+  },
+  "dsh": {
+    "capabilities": [
+      "system-prompt:write"
+    ],
+    "labels": [
+      "voice",
+      "prompt-modification"
+    ],
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
